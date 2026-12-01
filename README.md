@@ -1,79 +1,47 @@
-# Flutter Labs
+# 9 bài lab Flutter
 
-## 1. Cài đặt môi trường
+## Cài đặt
 
-- Cài Flutter SDK và thêm thư mục `flutter/bin` vào biến môi trường `PATH`.
-- Dự án đã được biên dịch bằng Flutter 3.47.6, Dart 3.13.5. Sử dụng bộ Flutter có Dart tương thích với yêu cầu `^3.13.5` trong `pubspec.yaml`.
-- Cài Android Studio và hai plugin **Flutter**, **Dart** trong **Settings → Plugins**.
-- Trong **SDK Manager**, cài Android SDK, Android SDK Platform-Tools, Android SDK Command-line Tools và Android Emulator.
+Cài Flutter SDK 3.47.6 (Dart 3.13.5), Android Studio, Flutter plugin và Android SDK. Tạo máy ảo Android hoặc kết nối điện thoại đã bật USB debugging.
 
-Kiểm tra môi trường và chấp nhận giấy phép Android SDK:
+## Danh sách dự án
 
-```powershell
-flutter doctor
-flutter doctor --android-licenses
-```
+Mỗi thư mục là một ứng dụng Flutter độc lập, có `pubspec.yaml`, `lib/main.dart` và thư mục `android` riêng.
 
-## 2. Tải dự án và cài thư viện
+| Lab | Ứng dụng | Thư mục |
+| --- | --- | --- |
+| 1 | I Am Rich | [lab1_iamrich](lab1_iamrich) |
+| 2 | MiCard | [lab2_micard](lab2_micard) |
+| 3 | Dice | [lab3_diceapp](lab3_diceapp) |
+| 4 | Magic 8 Ball | [lab4_magic8ballapp](lab4_magic8ballapp) |
+| 5 | Xylophone | [lab5_xylophone](lab5_xylophone) |
+| 6 | Quizzler | [lab6_quizzler](lab6_quizzler) |
+| 7 | Destini | [lab7_destini](lab7_destini) |
+| 8 | BMI Calculator | [lab8_bmi_calculator](lab8_bmi_calculator) |
+| 9 | Clima | [lab9_clima](lab9_clima) |
 
-```powershell
-git clone https://github.com/nmluanGL/flutter-labs-23it-b125.git
-cd flutter-labs-23it-b125/flutter_app
+## Chạy bằng Android Studio
+
+1. Chọn **File > Open** và mở thư mục lab muốn chạy, ví dụ `lab3_diceapp`.
+2. Chạy `flutter pub get` tại thư mục lab đó.
+3. Mở `lib/main.dart`, chọn máy ảo hoặc điện thoại Android và bấm **Run**.
+4. Khi chuyển bài, mở thư mục của lab tiếp theo.
+
+## Chạy bằng terminal
+
+```sh
+cd lab3_diceapp
 flutter pub get
-```
-
-Với bản đã có trên máy tại ổ D:
-
-```powershell
-cd D:\FlutterLabs\flutter_app
-flutter pub get
-```
-
-## 3. Mở trong Android Studio
-
-1. Chọn **File → Open**.
-2. Mở thư mục `flutter_app` chứa tệp `pubspec.yaml`.
-3. Đặt đường dẫn Flutter SDK trong **Settings → Languages & Frameworks → Flutter** nếu IDE chưa nhận SDK. Trên máy hiện tại: `D:\flutter`.
-4. Đợi IDE tải thư viện và hoàn tất đồng bộ Gradle. Lần đầu cần kết nối Internet.
-
-## 4. Chọn thiết bị Android
-
-**Dùng máy ảo:** mở **Device Manager**, tạo hoặc chọn thiết bị Android rồi nhấn nút khởi động. Máy cần hỗ trợ và bật tăng tốc máy ảo.
-
-**Dùng điện thoại:** bật **Developer options → USB debugging**, kết nối USB và cho phép kết nối gỡ lỗi trên điện thoại.
-
-Kiểm tra thiết bị đã kết nối:
-
-```powershell
-flutter devices
-```
-
-## 5. Chạy ứng dụng
-
-Trong Android Studio, chọn thiết bị, mở `lib/main.dart` và nhấn **Run**.
-
-Hoặc chạy từ terminal tại thư mục `flutter_app`:
-
-```powershell
 flutter run
 ```
 
-Nếu có nhiều thiết bị, chọn mã thiết bị từ kết quả `flutter devices`:
+## Kiểm tra và tạo APK
 
-```powershell
-flutter run -d <device-id>
-```
+Chạy trong thư mục của từng lab:
 
-Khi ứng dụng mở, chọn bài lab trong danh sách để sử dụng. Lab Clima cần kết nối Internet để lấy thời tiết.
-
-## 6. Tạo tệp APK
-
-```powershell
+```sh
+flutter analyze
 flutter build apk --debug
 ```
 
-Tệp cài đặt được tạo tại:
-
-```text
-flutter_app/build/app/outputs/flutter-apk/app-debug.apk
-```
+File APK nằm tại `build/app/outputs/flutter-apk/app-debug.apk` của lab tương ứng. Lab 9 Clima cần kết nối Internet để tải dữ liệu thời tiết.

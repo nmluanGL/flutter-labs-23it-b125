@@ -1,0 +1,10 @@
+*.iml
+.idea/
+**/.dart_tool/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.cxx/
+**/local.properties
+**/.flutter-plugins-dependencies
+/labs.json
